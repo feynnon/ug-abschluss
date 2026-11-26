@@ -43,6 +43,9 @@ Schritte mit Wartezeit (Post, Freischaltung) so früh wie möglich und parallel 
 - [ ] E-Mail und Cloud-Speicher: Connector bzw. lokal synchronisiert.
 - [ ] Finanzamt-Zugang der Firma (zum Unterschreiben und Senden): Weg recherchieren; Pfad der Zugangsdatei in
       `.env`, Passwort/PIN gibt nur der Mensch ein. Postweg früh starten.
+- [ ] Finanzamt-Schnittstelle (nur wer das Tool selbst betreibt/entwickelt): Entwicklerzugang und eine eigene,
+      produktbezogene Hersteller-ID beantragen – sie wird schon zum Prüfen und Testen gebraucht (Demo-ID ist
+      gesperrt). Das sind drei verschiedene Dinge: Entwicklerzugang, Hersteller-ID (Software), Zertifikat (Firma).
 - [ ] Offenlegung/Hinterlegung: Konto auf der zuständigen Plattform.
 - [ ] Steuerberater-Portal: Altunterlagen abholen.
 - [ ] Empfangsvollmacht eines Steuerberaters? Dann kann Post dort landen – berücksichtigen.
