@@ -6,13 +6,16 @@
 
 Datenartversion z. B. KSt_30_2025, GewSt_2025, Bilanz_6.8 (Namen stehen in der ERiC-Doku,
 Datenartversionmatrix). ERiC wird nicht mitgeliefert (Lizenz): Jeder lädt es nach der Registrierung im
-ELSTER-Entwicklerbereich selbst herunter; `ERIC_PFAD` in `.env` zeigt auf den Ordner `Linux-x86_64`.
+ELSTER-Entwicklerbereich selbst herunter; `ERIC_PFAD` in `.env` zeigt auf den Ordner `Linux-x86_64`
+(an einem dauerhaften Ort, nicht in Downloads – dort wurde es schon einmal weggeräumt).
 Auf macOS/Windows läuft das Skript automatisch im Docker-Container `ug-eric` (docker/eric.Dockerfile).
 
 Das Skript setzt die Hersteller-ID (`ELSTER_HERSTELLER_ID` aus `.env`) und den Testmerker selbst:
 --test → Testmerker 700000004 (ELSTER verarbeitet nichts), sonst wird ein Testmerker entfernt.
 Die PIN des Zertifikats gibt immer der Mensch ein (verdeckte Eingabe); nur beim öffentlichen
 Testzertifikat aus dem ERiC-Paket wird dessen dokumentierte Test-PIN verwendet.
+--pdf schreibt beim Prüfen eine Vorschau, beim Senden das Übermittlungsprotokoll (getestet für
+KSt, GewSt und E-Bilanz).
 """
 import argparse
 import ctypes as C

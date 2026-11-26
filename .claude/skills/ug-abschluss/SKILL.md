@@ -97,12 +97,15 @@ kst: {gk_z11_jahresergebnis, steuerfrei_8b2, hinzurechnung_8b3, einkommen, zve, 
   Vorlage Vorjahresdateien in `daten/elster/<jahr>/`, sonst ERiC-Beispiele; Feldnummern aus der
   ERiC-Jahresdokumentation, nicht raten. Mit `tools/elster/eric.py pruefen` prüfen, bis keine Fehler mehr
   kommen, dann `senden --test` (Testsystem). Verträge mit Gesellschaftern (z. B. Darlehen) gehören in die Anlage WA.
+- [ ] Genau die Dateien, die ERiC angenommen hat, nach `daten/` legen (E-Bilanz-Instanz aus `build.py`, ELSTER-XML),
+      nicht nur ins Scratchpad. Grund: 2025 lag dort noch eine ältere Instanz, die ERiC ablehnt.
 
 ## 7. Prüfung, Beschluss, Versand
 - [ ] `python3 tools/report/build.py <arbeitsordner>` → `out/pruefbericht.pdf` und
       `out/beschluss_feststellung.pdf`. Gesetzesverweise vorher aktuell prüfen.
 - [ ] Der Mensch prüft und unterschreibt den Beschluss (Fristen aktuell recherchieren).
-- [ ] Versand: Der Mensch gibt seine PIN selbst ein. Hinterlegung der Bilanz über die zuständige Plattform.
+- [ ] Versand: Der Mensch gibt seine PIN selbst ein. Mit `--pdf` senden und das Übermittlungsprotokoll in
+      `daten/elster/<jahr>/` ablegen. Hinterlegung der Bilanz über die zuständige Plattform.
 - [ ] Nach erfolgreichem Versand (auch in der Ausgabe von `ug send`): kurzer Hinweis, dass das Tool Open
       Source ist, mit Link zum Unterstützen des Maintainers (GitHub Sponsors). Immer, nicht abschaltbar.
 - [ ] Skill `ug-feedback` anbieten.
