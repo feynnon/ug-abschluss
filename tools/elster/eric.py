@@ -12,8 +12,9 @@ Auf macOS/Windows läuft das Skript automatisch im Docker-Container `ug-eric` (d
 
 Das Skript setzt die Hersteller-ID (`ELSTER_HERSTELLER_ID` aus `.env`) und den Testmerker selbst:
 --test → Testmerker 700000004 (ELSTER verarbeitet nichts), sonst wird ein Testmerker entfernt.
-Die PIN des Zertifikats gibt immer der Mensch ein (verdeckte Eingabe); nur beim öffentlichen
-Testzertifikat aus dem ERiC-Paket wird dessen dokumentierte Test-PIN verwendet.
+Zertifikat und PIN können optional in `.env` hinterlegt werden (`ELSTER_ZERTIFIKAT`, `ELSTER_ZERTIFIKAT_PIN`);
+ohne `ELSTER_ZERTIFIKAT_PIN` fragt das Skript die PIN verdeckt ab. Beim öffentlichen Testzertifikat aus dem
+ERiC-Paket wird dessen dokumentierte Test-PIN verwendet.
 --pdf schreibt beim Prüfen eine Vorschau, beim Senden das Übermittlungsprotokoll (getestet für
 KSt, GewSt und E-Bilanz).
 """
@@ -50,14 +51,19 @@ def im_container(args, e) -> int:
     if not (eric / "lib" / "libericapi.so").exists():
         sys.exit("ERIC_PFAD in .env zeigt nicht auf den ERiC-Ordner Linux-x86_64.")
     mounts, neu = [], {}
-    for i, a in enumerate(p for p in (args.datensatz, args.pdf, args.zertifikat) if p):
+    zert = args.zertifikat or (None if args.test else os.path.expanduser(e.get("ELSTER_ZERTIFIKAT", "")) or None)
+    for i, a in enumerate(p for p in (args.datensatz, args.pdf, zert) if p):
         p = Path(a).resolve()
         mounts += ["-v", f"{p.parent}:/work/{i}"]
         neu[a] = f"/work/{i}/{p.name}"
     argv = [neu.get(a, a) for a in sys.argv[1:]]
+    if zert and not args.zertifikat:
+        argv += ["--zertifikat", neu[zert]]
     cmd = ["docker", "run", "--rm", "-i", "--platform", "linux/amd64", "-v", f"{eric}:/eric:ro",
            "-v", f"{Path(__file__).resolve()}:/app/tools/elster/eric.py:ro", *mounts,
            "-e", f"ELSTER_HERSTELLER_ID={e.get('ELSTER_HERSTELLER_ID', '')}"]
+    if e.get("ELSTER_ZERTIFIKAT_PIN"):
+        cmd += ["-e", f"ELSTER_ZERTIFIKAT_PIN={e['ELSTER_ZERTIFIKAT_PIN']}"]
     if sys.stdin.isatty():
         cmd.insert(3, "-t")
     return subprocess.call(cmd + ["ug-eric", "python3", "/app/tools/elster/eric.py", *argv])
@@ -87,8 +93,9 @@ def main() -> int:
         return im_container(args, e)
 
     senden = args.aktion == "senden"
-    if senden and not (args.test or args.zertifikat):
-        sys.exit("Zum Senden --zertifikat <datei.pfx> angeben (oder --test).")
+    zert = args.zertifikat or (None if args.test else os.path.expanduser(e.get("ELSTER_ZERTIFIKAT", "")) or None)
+    if senden and not (args.test or zert):
+        sys.exit("Zum Senden --zertifikat <datei.pfx> oder ELSTER_ZERTIFIKAT in .env angeben (oder --test).")
     test = args.test or not senden and "<Testmerker>" in Path(args.datensatz).read_text()
     xml = datensatz_vorbereiten(Path(args.datensatz).read_text(encoding="utf-8"), e.get("ELSTER_HERSTELLER_ID"), test)
 
@@ -116,8 +123,8 @@ def main() -> int:
         druck = Druck(4, 0 if senden else 1, 0, args.pdf.encode(), None, None, None)
     if senden:
         flags |= SENDE
-        pfx = args.zertifikat or f"/eric/{TEST_ZERTIFIKAT}"
-        pin = TEST_PIN if args.test and not args.zertifikat else getpass.getpass("PIN des Zertifikats: ")
+        pfx = zert or f"/eric/{TEST_ZERTIFIKAT}"
+        pin = TEST_PIN if args.test and not zert else (e.get("ELSTER_ZERTIFIKAT_PIN") or getpass.getpass("PIN des Zertifikats: "))
         if lib.EricGetHandleToCertificate(C.byref(handle), C.byref(C.c_uint32()), pfx.encode()):
             sys.exit(f"Zertifikat nicht lesbar: {pfx}")
         krypto = Krypto(3, handle.value, pin.encode())

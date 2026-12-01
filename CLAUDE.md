@@ -32,7 +32,7 @@ nicht blind abhaken. Neue Erkenntnisse werden kurze Checklistenpunkte (mit Testf
 ## Weitere Regeln
 - Das Repo ist öffentlich gedacht: **keine Firmendaten im Repo.** Profile, Evals mit echten Zahlen und
   Belege liegen in `daten/` (Symlink auf privaten Ordner, gitignored) bzw. `$UG_DATEN`.
-- Keine Zugangsdaten im Chat wiederholen oder committen; sie liegen in `.env` (gitignored).
+- Keine Zugangsdaten im Chat wiederholen oder committen; sie liegen in `.env` (gitignored, Modus 600) – inkl. optionalem ELSTER-Zertifikat (`ELSTER_ZERTIFIKAT`, `ELSTER_ZERTIFIKAT_PIN`), sodass `tools/elster/eric.py` nach Freigabe ohne manuelle PIN-Eingabe senden kann.
 - Passwörter, CAPTCHAs und das endgültige Freigeben von Steuererklärungen macht der Mensch (PINs/Zugangsdaten können auf Wunsch lokal in `.env` hinterlegt werden).
 - Mails: Entwurf immer zuerst im Chat (oder als HTML-Artefakt) zeigen – nicht erst als Gmail-Draft anlegen. Erst nach dem expliziten „Ja“ des Menschen direkt absenden.
 - Texte, die verschickt werden, vorher Satz für Satz gegen die Unterlagen prüfen.
