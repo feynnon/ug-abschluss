@@ -33,8 +33,9 @@ nicht blind abhaken. Neue Erkenntnisse werden kurze Checklistenpunkte (mit Testf
 - Das Repo ist öffentlich gedacht: **keine Firmendaten im Repo.** Profile, Evals mit echten Zahlen und
   Belege liegen in `daten/` (Symlink auf privaten Ordner, gitignored) bzw. `$UG_DATEN`.
 - Keine Zugangsdaten im Chat wiederholen oder committen; sie liegen in `.env` (gitignored).
-- Passwörter, PINs, CAPTCHAs und das Absenden von Erklärungen/Mails macht immer der Mensch.
-- Texte, die der Mensch verschickt, vorher Satz für Satz gegen die Unterlagen prüfen.
+- Passwörter, CAPTCHAs und das endgültige Freigeben von Steuererklärungen macht der Mensch (PINs/Zugangsdaten können auf Wunsch lokal in `.env` hinterlegt werden).
+- Mails: Entwurf immer zuerst im Chat (oder als HTML-Artefakt) zeigen – nicht erst als Gmail-Draft anlegen. Erst nach dem expliziten „Ja“ des Menschen direkt absenden.
+- Texte, die verschickt werden, vorher Satz für Satz gegen die Unterlagen prüfen.
 - Der Mensch sieht am Ende jeder Antwort seine aktuelle To-do-Liste (mit Links).
 - Evals dürfen kein Wissen aus dem Prüfjahr enthalten (Profil-Snapshot, versteckte Belege).
 
